@@ -10,43 +10,61 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Caveat:wght@700&family=Inter:wght@400;700;900&display=swap" rel="stylesheet" />
   <style>
-    :root{--ink:#111;--yellow:#fff200;--pink:#ff3366;--paper:#f0ede4;--white:#fff;--blue:#2d5bff}
+    :root{--ink:#111;--yellow:#fff200;--pink:#ff3366;--paper:#f0ede4;--white:#fff;--blue:#2d5bff;--green:#12a66a}
     *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
     body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,Arial,sans-serif;background-image:radial-gradient(rgba(0,0,0,.05) 1px,transparent 1px);background-size:7px 7px}
     button,input{font:inherit}
-    .wrap{max-width:620px;margin:0 auto;padding:18px 16px 64px}
-    header{text-align:center;padding:24px 0 28px}
+    button{cursor:pointer}
+    .wrap{max-width:760px;margin:0 auto;padding:18px 16px 64px}
+    header{text-align:center;padding:24px 0 24px}
     .logo{font-family:Bungee,Impact,sans-serif;display:inline-block;background:var(--yellow);border:4px solid var(--ink);box-shadow:7px 7px 0 var(--ink);padding:8px 22px;font-size:clamp(2.8rem,13vw,5.2rem);line-height:1;transform:rotate(-2deg)}
     .tagline{font-family:Caveat,cursive;font-size:clamp(1.5rem,6vw,2.3rem);margin:18px 0 0}
     .subtitle{font-weight:900;font-size:.78rem;letter-spacing:2px;margin-top:5px}
+    .version{display:inline-block;margin-top:14px;padding:5px 9px;border:2px solid var(--ink);background:#fff;font-size:.72rem;font-weight:900;letter-spacing:.8px}
+    .nav{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:22px}
+    .nav button{border:3px solid var(--ink);background:#fff;padding:10px 6px;font-weight:900;box-shadow:3px 3px 0 var(--ink)}
+    .nav button.active{background:var(--yellow)}
     .card{background:#fff;border:4px solid var(--ink);box-shadow:9px 9px 0 var(--ink);padding:20px;margin-bottom:24px}
     .label{font-family:Bungee,Impact,sans-serif;font-size:1rem;margin:0 0 10px;display:block}
     .search{display:grid;grid-template-columns:1fr auto;gap:10px}
     input{min-width:0;padding:14px;border:3px solid var(--ink);font-size:1rem;font-weight:800;background:#fffdf4;outline:none}
     input:focus{box-shadow:0 0 0 4px var(--yellow)}
-    .primary{border:3px solid var(--ink);background:var(--pink);color:#fff;font-family:Bungee,Impact,sans-serif;font-weight:900;padding:12px 16px;box-shadow:4px 4px 0 var(--ink);cursor:pointer}
-    .primary:active,.chip:active,.black:active{transform:translate(3px,3px);box-shadow:none}
+    .primary{border:3px solid var(--ink);background:var(--pink);color:#fff;font-family:Bungee,Impact,sans-serif;font-weight:900;padding:12px 16px;box-shadow:4px 4px 0 var(--ink)}
+    .primary:active,.chip:active,.black:active,.nav button:active{transform:translate(3px,3px);box-shadow:none}
     .hint{font-size:.87rem;margin:10px 0 0;color:#444}
     .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-    .chip{border:2px solid var(--ink);background:var(--yellow);font-weight:900;padding:8px 10px;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+    .chip{border:2px solid var(--ink);background:var(--yellow);font-weight:900;padding:8px 10px;box-shadow:3px 3px 0 var(--ink)}
     .result{display:none;margin-top:26px;border-top:3px dashed var(--ink);padding-top:20px}
     .result.show{display:block;animation:pop .2s ease-out}
     @keyframes pop{from{transform:scale(.97);opacity:.2}to{transform:scale(1);opacity:1}}
-    .badge{display:inline-block;background:var(--ink);color:#fff;padding:5px 8px;font-size:.76rem;font-weight:900;text-transform:uppercase;letter-spacing:.8px}
+    .badges{display:flex;gap:7px;flex-wrap:wrap}
+    .badge{display:inline-block;background:var(--ink);color:#fff;padding:5px 8px;font-size:.72rem;font-weight:900;text-transform:uppercase;letter-spacing:.6px}
+    .badge.validation{background:#8f5c00}
+    .badge.corrected{background:var(--green)}
     .term{font-family:Bungee,Impact,sans-serif;font-size:clamp(1.8rem,8vw,3rem);margin:14px 0 7px;line-height:1.05}
-    .meaning{font-size:1.14rem;line-height:1.5;margin:0 0 18px}
-    .example{background:var(--yellow);border:3px solid var(--ink);padding:12px;font-weight:800;margin:0 0 16px}
+    .meaning{font-size:1.14rem;line-height:1.5;margin:0 0 14px}
+    .meta{font-size:.88rem;line-height:1.5;background:#f5f5f5;border-left:5px solid var(--blue);padding:10px 12px;margin-bottom:16px}
     .actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-    .black{background:var(--ink);color:#fff;border:3px solid var(--ink);padding:11px;font-weight:900;cursor:pointer;box-shadow:3px 3px 0 var(--pink)}
+    .black{background:var(--ink);color:#fff;border:3px solid var(--ink);padding:11px;font-weight:900;box-shadow:3px 3px 0 var(--pink)}
     .empty{display:none;background:#fff1f4;border:3px solid var(--ink);padding:14px;margin-top:18px;font-weight:800}
     .empty.show{display:block}
     .random{width:100%;margin-top:14px;background:var(--blue)}
-    .poster{background:var(--yellow);border:4px solid var(--ink);box-shadow:8px 8px 0 var(--ink);padding:18px;transform:rotate(.6deg)}
-    .poster h2{font-family:Bungee,Impact,sans-serif;font-size:1.45rem;line-height:1.15;margin:0 0 8px}
+    .library{display:none}
+    .library.show{display:block}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .item{background:#fff;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:15px;display:flex;flex-direction:column;gap:9px}
+    .item h3{font-family:Bungee,Impact,sans-serif;font-size:1.05rem;line-height:1.2;margin:0}
+    .item p{margin:0;line-height:1.45}
+    .item .mini{font-size:.75rem;font-weight:900;text-transform:uppercase;letter-spacing:.5px}
+    .item .copy-item{margin-top:auto;border:2px solid var(--ink);background:var(--yellow);font-weight:900;padding:8px}
+    .poster{background:var(--yellow);border:4px solid var(--ink);box-shadow:8px 8px 0 var(--ink);padding:18px;transform:rotate(.4deg)}
+    .poster h2{font-family:Bungee,Impact,sans-serif;font-size:1.35rem;line-height:1.15;margin:0 0 8px}
     .poster p{margin:0;font-weight:700;line-height:1.45}
     .small{font-size:.8rem;opacity:.75;text-align:center;margin-top:34px}
     .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;border:3px solid var(--yellow);padding:11px 16px;font-weight:900;opacity:0;pointer-events:none;transition:.2s;z-index:99;white-space:nowrap}
     .toast.show{opacity:1}
+    @media(max-width:640px){.nav{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}}
     @media(max-width:420px){.search{grid-template-columns:1fr}.primary{width:100%}.actions{grid-template-columns:1fr}}
   </style>
 </head>
@@ -56,106 +74,232 @@
       <div class="logo">AH TÁ!</div>
       <p class="tagline">A mesma ideia, na linguagem de quem vai ouvir.</p>
       <div class="subtitle">TRADUTOR DE GERAÇÕES</div>
+      <div class="version">BANCO PILOTO • 24 ITENS</div>
     </header>
 
-    <section class="card">
-      <label class="label" for="busca">O QUE FALARAM PARA VOCÊ?</label>
-      <div class="search">
-        <input id="busca" type="text" autocomplete="off" placeholder="Ex.: cringe, macetou, flopou..." />
-        <button id="traduzir" class="primary">TRADUZ</button>
-      </div>
-      <p class="hint">Teste uma expressão ou escolha uma sugestão:</p>
-      <div class="chips" id="chips"></div>
-      <button id="aleatoria" class="primary random">ME SURPREENDE</button>
+    <nav class="nav" aria-label="Categorias">
+      <button class="active" data-view="tradutor">TRADUTOR</button>
+      <button data-view="piada">PIADAS</button>
+      <button data-view="cantada">CANTADAS</button>
+      <button data-view="resposta">RESPOSTAS</button>
+    </nav>
 
-      <div id="resultado" class="result" aria-live="polite">
-        <span id="geracao" class="badge"></span>
-        <h1 id="termo" class="term"></h1>
-        <p id="significado" class="meaning"></p>
-        <p id="exemplo" class="example"></p>
-        <div class="actions">
-          <button id="copiar" class="black">COPIAR</button>
-          <button id="compartilhar" class="black">COMPARTILHAR</button>
+    <section id="tradutor" class="library show">
+      <section class="card">
+        <label class="label" for="busca">O QUE FALARAM PARA VOCÊ?</label>
+        <div class="search">
+          <input id="busca" type="text" autocomplete="off" placeholder="Ex.: broto, cafona, uai..." />
+          <button id="traduzir" class="primary">TRADUZ</button>
         </div>
-      </div>
-      <div id="vazio" class="empty" aria-live="polite"></div>
+        <p class="hint">Pesquise uma expressão ou use uma sugestão:</p>
+        <div class="chips" id="chips"></div>
+        <button id="aleatoria" class="primary random">ME SURPREENDE</button>
+
+        <div id="resultado" class="result" aria-live="polite">
+          <div class="badges">
+            <span id="tipo" class="badge"></span>
+            <span id="status" class="badge"></span>
+          </div>
+          <h1 id="termo" class="term"></h1>
+          <p id="significado" class="meaning"></p>
+          <div id="meta" class="meta"></div>
+          <div class="actions">
+            <button id="copiar" class="black">COPIAR</button>
+            <button id="compartilhar" class="black">COMPARTILHAR</button>
+          </div>
+        </div>
+        <div id="vazio" class="empty" aria-live="polite"></div>
+      </section>
+    </section>
+
+    <section id="piada" class="library">
+      <section class="card">
+        <span class="label">PIADAS DO BANCO PILOTO</span>
+        <div id="lista-piada" class="grid"></div>
+      </section>
+    </section>
+
+    <section id="cantada" class="library">
+      <section class="card">
+        <span class="label">CANTADAS DO BANCO PILOTO</span>
+        <div id="lista-cantada" class="grid"></div>
+      </section>
+    </section>
+
+    <section id="resposta" class="library">
+      <section class="card">
+        <span class="label">RESPOSTAS RÁPIDAS</span>
+        <div id="lista-resposta" class="grid"></div>
+      </section>
     </section>
 
     <section class="poster">
       <h2>TODO MUNDO FALA PORTUGUÊS.</h2>
-      <p>Nem todo mundo fala o mesmo português. Esta é uma primeira versão para testar a ideia, o visual e as expressões.</p>
+      <p>Nem todo mundo fala o mesmo português. Itens marcados como “em validação” ainda precisam de fonte ou confirmação regional antes de entrarem na versão editorial definitiva.</p>
     </section>
 
-    <p class="small">VERSÃO DE TESTE • FUNCIONA SEM LOGIN E SEM API PAGA</p>
+    <p class="small">VERSÃO 0.2 • SEM LOGIN • SEM API PAGA • DADOS EMBUTIDOS NO ARQUIVO</p>
   </main>
 
   <div id="toast" class="toast" role="status"></div>
 
   <script>
-    const girias = [
-      {termo:'Macetou', significado:'Arrasou, mandou muito bem ou teve desempenho excelente.', geracao:'Gen Z / Alfa', exemplo:'“Ela macetou naquela apresentação.”'},
-      {termo:'Cringe', significado:'Algo considerado constrangedor, cafona ou fora de sintonia.', geracao:'Gen Z', exemplo:'“Meu pai tentando usar essa gíria ficou meio cringe.”'},
-      {termo:'Paia', significado:'Algo ruim, sem graça, decepcionante ou pouco interessante.', geracao:'Uso atual / regional', exemplo:'“O rolê foi paia e acabou cedo.”'},
-      {termo:'É sobre isso', significado:'Expressão de concordância, conclusão ou conformismo, muitas vezes usada com ironia.', geracao:'Millennial / Gen Z', exemplo:'“Não deu certo, mas aprendemos. É sobre isso.”'},
-      {termo:'Chuchu beleza', significado:'Tudo certo, ótimo ou sem problemas.', geracao:'Mais comum entre adultos mais velhos', exemplo:'“Fechamos para amanhã? Chuchu beleza.”'},
-      {termo:'Flopou', significado:'Deu errado, teve pouca adesão ou recebeu pouca atenção.', geracao:'Gen Z / internet', exemplo:'“A festa flopou porque quase ninguém foi.”'},
-      {termo:'Ranço', significado:'Antipatia ou irritação acumulada em relação a alguém ou alguma situação.', geracao:'Millennial / Gen Z', exemplo:'“Peguei ranço daquela reunião que podia ser e-mail.”'},
-      {termo:'Tankei', significado:'Aguentei, suportei ou consegui lidar com a situação.', geracao:'Gen Z / cultura gamer', exemplo:'“Não tankei o áudio de oito minutos.”'},
-      {termo:'Não tankei', significado:'Não consegui aguentar; achei absurdo, difícil ou engraçado demais.', geracao:'Gen Z / cultura gamer', exemplo:'“Não tankei a desculpa dele.”'},
-      {termo:'Biscoitar', significado:'Buscar atenção, elogios ou validação, especialmente nas redes sociais.', geracao:'Gen Z / internet', exemplo:'“Postou só para biscoitar.”'},
-      {termo:'Dar ghost', significado:'Sumir de uma conversa ou relação sem explicar.', geracao:'Millennial / Gen Z', exemplo:'“Conversou por uma semana e depois deu ghost.”'},
-      {termo:'Hitar', significado:'Ficar popular ou alcançar grande repercussão.', geracao:'Gen Z / internet', exemplo:'“O vídeo hitou durante a madrugada.”'},
-      {termo:'Brabo', significado:'Muito bom, impressionante ou habilidoso.', geracao:'Uso atual / urbano', exemplo:'“Esse jogador é brabo demais.”'},
-      {termo:'Massa', significado:'Muito bom, legal ou interessante.', geracao:'Gerações anteriores / regional', exemplo:'“A viagem foi massa.”'},
-      {termo:'Irado', significado:'Excelente, muito legal ou impressionante.', geracao:'Anos 1980–2000', exemplo:'“Esse videogame é irado.”'},
-      {termo:'Top', significado:'Muito bom, excelente ou de alta qualidade.', geracao:'Anos 2000 em diante', exemplo:'“O evento ficou top.”'},
-      {termo:'Dar vácuo', significado:'Não responder alguém ou demorar muito para responder.', geracao:'Millennial / Gen Z', exemplo:'“Mandei mensagem e ele me deu vácuo.”'},
-      {termo:'Shippar', significado:'Torcer para que duas pessoas formem um casal.', geracao:'Fandom / Gen Z', exemplo:'“Todo mundo shippa os dois.”'},
-      {termo:'Plot twist', significado:'Uma mudança inesperada no rumo de uma história ou situação.', geracao:'Internet / streaming', exemplo:'“O plot twist foi ela virar chefe dele.”'},
-      {termo:'Deu ruim', significado:'Algo saiu errado ou teve resultado negativo.', geracao:'Uso amplo contemporâneo', exemplo:'“Esquecemos o prazo e deu ruim.”'}
-    ];
+    const dados = [{"id": "giria_1960_01", "tipo": "giria", "categoria": "anos_1960", "texto": "Broto", "significado": "Garota bonita, jovem", "resposta_sugerida": null, "explicacao": "Gíria usada nos anos 1960 para se referir a uma garota bonita.", "decada": "1960", "ano_inicial": 1960, "ano_final": 1969, "regioes": [], "territorio": "Brasil", "faixas_etarias": ["Jovem"], "contextos": ["Paquera", "Elogio"], "intensidade": 3, "classificacao": "livre", "fonte": null, "url": null, "grau_confianca": 2, "origem_confirmada": false, "conteudo_original": false, "validacao_regional_necessaria": false, "risco_estereotipo": "baixo", "risco_juridico": "baixo", "utilidade": 5, "clareza": 5, "originalidade": 2, "potencial_compartilhamento": 4, "seguranca": 5, "nota_editorial": 3.95, "uso_tradutor": true, "uso_jogo": true, "uso_card": true, "status_editorial": "EXIGE FONTE", "observacao_editorial": "Significado aproveitável para pesquisa interna, mas período e circulação territorial precisam de fonte verificável antes da publicação.", "tags": ["giria", "anos1960", "paquera", "elogio"]}, {"id": "giria_1960_04", "tipo": "giria", "categoria": "anos_1960", "texto": "Cafona", "significado": "Fora de moda, brega", "resposta_sugerida": null, "explicacao": "Expressão para algo ou alguém antiquado ou sem estilo.", "decada": "1960", "ano_inicial": 1960, "ano_final": null, "regioes": [], "territorio": "Brasil", "faixas_etarias": ["Todas"], "contextos": ["Crítica de estilo", "Moda"], "intensidade": 3, "classificacao": "livre", "fonte": null, "url": null, "grau_confianca": 2, "origem_confirmada": false, "conteudo_original": false, "validacao_regional_necessaria": false, "risco_estereotipo": "baixo", "risco_juridico": "baixo", "utilidade": 5, "clareza": 5, "originalidade": 2, "potencial_compartilhamento": 5, "seguranca": 5, "nota_editorial": 4.1, "uso_tradutor": true, "uso_jogo": true, "uso_card": true, "status_editorial": "EXIGE FONTE", "observacao_editorial": "Significado aproveitável para pesquisa interna, mas período e circulação territorial precisam de fonte verificável antes da publicação.", "tags": ["giria", "anos1960", "moda", "critica"]}, {"id": "giria_1960_06", "tipo": "giria", "categoria": "anos_1960", "texto": "Papo furado", "significado": "Conversa fiada", "resposta_sugerida": null, "explicacao": "Expressão que indica que o interlocutor está dizendo algo sem compromisso ou veracidade.", "decada": "1960", "ano_inicial": 1960, "ano_final": null, "regioes": [], "territorio": "Brasil", "faixas_etarias": ["Todas"], "contextos": ["Conversa", "Descrédito"], "intensidade": 2, "classificacao": "livre", "fonte": null, "url": null, "grau_confianca": 2, "origem_confirmada": false, "conteudo_original": false, "validacao_regional_necessaria": false, "risco_estereotipo": "baixo", "risco_juridico": "baixo", "utilidade": 5, "clareza": 5, "originalidade": 2, "potencial_compartilhamento": 4, "seguranca": 5, "nota_editorial": 3.95, "uso_tradutor": true, "uso_jogo": true, "uso_card": true, "status_editorial": "EXIGE FONTE", "observacao_editorial": "Significado aproveitável para pesquisa interna, mas período e circulação territorial precisam de fonte verificável antes da publicação.", "tags": ["giria", "anos1960", "conversa", "fiada"]}, {"id": "giria_1970_01", "tipo": "giria", "categoria": "anos_1970", "texto": "Barato", "significado": "Coisa boa, legal", "resposta_sugerida": null, "explicacao": "Gíria dos anos 1970 para algo que é considerado bom ou agradável.", "decada": "1970", "ano_inicial": 1970, "ano_final": 1979, "regioes": [], "territorio": "Brasil", "faixas_etarias": ["Jovem", "Adulto"], "contextos": ["Aprovação", "Opinião"], "intensidade": 3, "classificacao": "livre", "fonte": null, "url": null, "grau_confianca": 2, "origem_confirmada": false, "conteudo_original": false, "validacao_regional_necessaria": false, "risco_estereotipo": "baixo", "risco_juridico": "baixo", "utilidade": 5, "clareza": 5, "originalidade": 2, "potencial_compartilhamento": 5, "seguranca": 5, "nota_editorial": 4.1, "uso_tradutor": true, "uso_jogo": true, "uso_card": true, "status_editorial": "EXIGE FONTE", "observacao_editorial": "Significado aproveitável para pesquisa interna, mas período e circulação territorial precisam de fonte verificável antes da publicação.", "tags": ["giria", "anos1970", "legal", "aprovacao"]}, {"id": "giria_1970_04", "tipo": "giria", "categoria": "anos_1970", "texto": "Quebrar o galho", "significado": "Dar um jeito, servir como solução provisória", "resposta_sugerida": null, "explicacao": "Expressão usada para indicar que algo ou alguém serve como solução temporária.", "decada": "1970", "ano_inicial": 1970, "ano_final": null, "regioes": [], "territorio": "Brasil", "faixas_etarias": ["Todas"], "contextos": ["Solução", "Adaptação"], "intensidade": 2, "classificacao": "livre", "fonte": null, "url": null, "grau_confianca": 2, "origem_confirmada": false, "conteudo_original": false, "validacao_regional_necessaria": false, "risco_estereotipo": "baixo", "risco_juridico": "baixo", "utilidade": 5, "clareza": 5, "originalidade": 2, "potencial_compartilhamento": 4, "seguranca": 5, "nota_editorial": 3.95, "uso_tradutor": true, "uso_jogo": true, "uso_card": true, "status_editorial": "EXIGE FONTE", "observacao_editorial": "Significado aproveitável para pesquisa interna, mas período e circulação territorial precisam de fonte verificável antes da publicação.", "tags": ["giria", "anos1970", "solucao", "jeito"]}, {"id": "giria_1980_01", "tipo": "giria", "categoria": "anos_1980", "texto": "Arrasar", "significado": "Ir muito bem", "resposta_sugerida": null, "explicacao": "Gíria popularizada nos anos 1980 para indicar que alguém foi muito bem em algo.", "decada": "1980", "ano_inicial": 1980, "ano_final": null, "regioes": [], "territorio": "Brasil", "faixas_etarias": ["Jovem", "Adulto"], "contextos": ["Sucesso", "Aprovação"], "intensidade": 4, "classificacao": "livre", "fonte": null, "url": null, "grau_confianca": 2, "origem_confirmada": false, "conteudo_original": false, "validacao_regional_necessaria": false, "risco_estereotipo": "baixo", "risco_juridico": "baixo", "utilidade": 5, "clareza": 5, "originalidade": 2, "potencial_compartilhamento": 5, "seguranca": 5, "nota_editorial": 4.1, "uso_tradutor": true, "uso_jogo": true, "uso_card": true, "status_editorial": "EXIGE FONTE", "observacao_editorial": "Significado aproveitável para pesquisa interna, mas período e circulação territorial precisam de fonte verificável antes da publicação.", "tags": ["giria", "anos1980", "sucesso", "elogio"]}, {"id": "giria_1980_02", "tipo": "giria", "categoria": "anos_1980", "texto": "Careta", "significado": "Antiquado, fora de moda", "resposta_sugerida": null, "explicacao": "Gíria usada para descrever algo ou alguém que é conservador ou ultrapassado.", "decada": "1980", "ano_inicial": 1980, "ano_final": null, "regioes": [], "territorio": "Brasil", "faixas_etarias": ["Jovem", "Adulto"], "contextos": ["Crítica de estilo", "Comportamento"], "intensidade": 3, "classificacao": "livre", "fonte": null, "url": null, "grau_confianca": 2, "origem_confirmada": false, "conteudo_original": false, "validacao_regional_necessaria": false, "risco_estereotipo": "baixo", "risco_juridico": "baixo", "utilidade": 5, "clareza": 5, "originalidade": 2, "potencial_compartilhamento": 4, "seguranca": 5, "nota_editorial": 3.95, "uso_tradutor": true, "uso_jogo": true, "uso_card": true, "status_editorial": "EXIGE FONTE", "observacao_editorial": "Significado aproveitável para pesquisa interna, mas período e circulação territorial precisam de fonte verificável antes da publicação.", "tags": ["giria", "anos1980", "antiquado", "moda"]}, {"id": "giria_1980_03", "tipo": "giria", "categoria": "anos_1980", "texto": "Caraca", "significado": "Nossa! (interjeição de espanto)", "resposta_sugerida": null, "explicacao": "Interjeição usada para expressar surpresa, admiração ou susto.", "decada": "1980", "ano_inicial": 1980, "ano_final": null, "regioes": [], "territorio": "Brasil", "faixas_etarias": ["Todas"], "contextos": ["Espanto", "Surpresa"], "intensidade": 4, "classificacao": "livre", "fonte": null, "url": null, "grau_confianca": 2, "origem_confirmada": false, "conteudo_original": false, "validacao_regional_necessaria": false, "risco_estereotipo": "baixo", "risco_juridico": "baixo", "utilidade": 5, "clareza": 5, "originalidade": 2, "potencial_compartilhamento": 5, "seguranca": 5, "nota_editorial": 4.1, "uso_tradutor": true, "uso_jogo": true, "uso_card": true, "status_editorial": "EXIGE FONTE", "observacao_editorial": "Significado aproveitável para pesquisa interna, mas período e circulação territorial precisam de fonte verificável antes da publicação.", "tags": ["giria", "anos1980", "espanto", "interjeicao"]}, {"id": "giria_1990_01", "tipo": "giria", "categoria": "anos_1990", "texto": "Bora", "significado": "Vamos", "resposta_sugerida": null, "explicacao": "Forma coloquial de 'vamos', usada para incentivar uma ação ou fazer um convite.", "decada": "1990", "ano_inicial": 1990, "ano_final": null, "regioes": [], "territorio": "Brasil", "faixas_etarias": ["Todas"], "contextos": ["Ação", "Convite"], "intensidade": 3, "classificacao": "livre", "fonte": null, "url": null, "grau_confianca": 2, "origem_confirmada": false, "conteudo_original": false, "validacao_regional_necessaria": false, "risco_estereotipo": "baixo", "risco_juridico": "baixo", "utilidade": 5, "clareza": 5, "originalidade": 2, "potencial_compartilhamento": 5, "seguranca": 5, "nota_editorial": 4.1, "uso_tradutor": true, "uso_jogo": true, "uso_card": true, "status_editorial": "EXIGE FONTE", "observacao_editorial": "Significado aproveitável para pesquisa interna, mas período e circulação territorial precisam de fonte verificável antes da publicação.", "tags": ["giria", "anos1990", "vamos", "acao"]}, {"id": "giria_2000_01", "tipo": "giria", "categoria": "anos_2000", "texto": "Trampar", "significado": "Trabalhar", "resposta_sugerida": null, "explicacao": "Gíria para trabalhar, popularizada no final dos anos 1990 e início dos anos 2000.", "decada": "2000", "ano_inicial": 1990, "ano_final": null, "regioes": [], "territorio": "Brasil", "faixas_etarias": ["Jovem", "Adulto"], "contextos": ["Trabalho", "Cotidiano"], "intensidade": 2, "classificacao": "livre", "fonte": null, "url": null, "grau_confianca": 2, "origem_confirmada": false, "conteudo_original": false, "validacao_regional_necessaria": false, "risco_estereotipo": "baixo", "risco_juridico": "baixo", "utilidade": 5, "clareza": 5, "originalidade": 2, "potencial_compartilhamento": 4, "seguranca": 5, "nota_editorial": 3.95, "uso_tradutor": true, "uso_jogo": true, "uso_card": true, "status_editorial": "EXIGE FONTE", "observacao_editorial": "Significado aproveitável para pesquisa interna, mas período e circulação territorial precisam de fonte verificável antes da publicação.", "tags": ["giria", "anos2000", "trabalhar", "trampo"]}, {"id": "giria_2010_03", "tipo": "giria", "categoria": "anos_2010", "texto": "Crush", "significado": "Paixão, pessoa por quem se tem interesse romântico", "resposta_sugerida": null, "explicacao": "Termo importado do inglês, popularizado nas redes sociais para designar uma paixão.", "decada": "2010", "ano_inicial": 2010, "ano_final": null, "regioes": [], "territorio": "Brasil", "faixas_etarias": ["Jovem"], "contextos": ["Paquera", "Redes sociais"], "intensidade": 3, "classificacao": "livre", "fonte": null, "url": null, "grau_confianca": 2, "origem_confirmada": false, "conteudo_original": false, "validacao_regional_necessaria": false, "risco_estereotipo": "baixo", "risco_juridico": "baixo", "utilidade": 5, "clareza": 5, "originalidade": 1, "potencial_compartilhamento": 5, "seguranca": 5, "nota_editorial": 3.9, "uso_tradutor": true, "uso_jogo": true, "uso_card": true, "status_editorial": "EXIGE FONTE", "observacao_editorial": "Significado aproveitável para pesquisa interna, mas período e circulação territorial precisam de fonte verificável antes da publicação.", "tags": ["giria", "anos2010", "paquera", "redes sociais"]}, {"id": "giria_2020_01", "tipo": "giria", "categoria": "anos_2020", "texto": "Fé", "significado": "Boa sorte, torcida positiva", "resposta_sugerida": null, "explicacao": "Expressão usada para desejar boa sorte ou demonstrar otimismo, muito comum em redes sociais.", "decada": "2020", "ano_inicial": 2020, "ano_final": null, "regioes": [], "territorio": "Brasil", "faixas_etarias": ["Jovem", "Adulto"], "contextos": ["Encerramento", "Torcida"], "intensidade": 2, "classificacao": "livre", "fonte": null, "url": null, "grau_confianca": 2, "origem_confirmada": false, "conteudo_original": false, "validacao_regional_necessaria": false, "risco_estereotipo": "baixo", "risco_juridico": "baixo", "utilidade": 4, "clareza": 5, "originalidade": 1, "potencial_compartilhamento": 5, "seguranca": 5, "nota_editorial": 3.65, "uso_tradutor": true, "uso_jogo": true, "uso_card": true, "status_editorial": "EXIGE FONTE", "observacao_editorial": "Significado aproveitável para pesquisa interna, mas período e circulação territorial precisam de fonte verificável antes da publicação.", "tags": ["giria", "anos2020", "fe", "sorte"]}, {"id": "reg_goias_01", "tipo": "regional", "categoria": "goias", "texto": "Uai", "significado": "Interjeição de surpresa, dúvida ou ênfase", "resposta_sugerida": null, "explicacao": "Interjeição típica de Goiás e Minas Gerais, usada em diversos contextos.", "decada": null, "ano_inicial": null, "ano_final": null, "regioes": ["Goiás", "Minas Gerais"], "territorio": "Brasil", "faixas_etarias": ["Todas"], "contextos": ["Interjeição", "Surpresa"], "intensidade": 4, "classificacao": "livre", "fonte": null, "url": null, "grau_confianca": 2, "origem_confirmada": false, "conteudo_original": false, "validacao_regional_necessaria": true, "risco_estereotipo": "baixo", "risco_juridico": "baixo", "utilidade": 5, "clareza": 5, "originalidade": 1, "potencial_compartilhamento": 5, "seguranca": 5, "nota_editorial": 3.9, "uso_tradutor": true, "uso_jogo": true, "uso_card": true, "status_editorial": "EXIGE FONTE", "observacao_editorial": "Significado aproveitável para pesquisa interna, mas período e circulação territorial precisam de fonte verificável antes da publicação.", "tags": ["regional", "goias", "minas gerais", "interjeicao", "uai"]}, {"id": "reg_goias_02", "tipo": "regional", "categoria": "goias", "texto": "Trem", "significado": "Coisa, objeto, situação", "resposta_sugerida": null, "explicacao": "Substantivo versátil usado em Goiás e Minas para se referir a qualquer coisa.", "decada": null, "ano_inicial": null, "ano_final": null, "regioes": ["Goiás", "Minas Gerais"], "territorio": "Brasil", "faixas_etarias": ["Todas"], "contextos": ["Substituição de substantivo"], "intensidade": 3, "classificacao": "livre", "fonte": null, "url": null, "grau_confianca": 2, "origem_confirmada": false, "conteudo_original": false, "validacao_regional_necessaria": true, "risco_estereotipo": "baixo", "risco_juridico": "baixo", "utilidade": 5, "clareza": 5, "originalidade": 1, "potencial_compartilhamento": 4, "seguranca": 5, "nota_editorial": 3.75, "uso_tradutor": true, "uso_jogo": true, "uso_card": true, "status_editorial": "EXIGE FONTE", "observacao_editorial": "Significado aproveitável para pesquisa interna, mas período e circulação territorial precisam de fonte verificável antes da publicação.", "tags": ["regional", "goias", "minas gerais", "trem"]}, {"id": "reg_ne_01", "tipo": "regional", "categoria": "nordeste", "texto": "Oxente", "significado": "Nossa! (interjeição de surpresa)", "resposta_sugerida": null, "explicacao": "Interjeição típica do Nordeste, usada para expressar surpresa ou espanto.", "decada": null, "ano_inicial": null, "ano_final": null, "regioes": ["Pernambuco", "Ceará"], "territorio": "Brasil", "faixas_etarias": ["Todas"], "contextos": ["Espanto", "Surpresa"], "intensidade": 4, "classificacao": "livre", "fonte": null, "url": null, "grau_confianca": 2, "origem_confirmada": false, "conteudo_original": false, "validacao_regional_necessaria": true, "risco_estereotipo": "baixo", "risco_juridico": "baixo", "utilidade": 5, "clareza": 5, "originalidade": 1, "potencial_compartilhamento": 5, "seguranca": 5, "nota_editorial": 3.9, "uso_tradutor": true, "uso_jogo": true, "uso_card": true, "status_editorial": "EXIGE FONTE", "observacao_editorial": "Significado aproveitável para pesquisa interna, mas período e circulação territorial precisam de fonte verificável antes da publicação.", "tags": ["regional", "nordeste", "oxente", "interjeicao"]}, {"id": "reg_sul_03", "tipo": "regional", "categoria": "sul", "texto": "Tchê", "significado": "Cara, companheiro", "resposta_sugerida": null, "explicacao": "Vocativo típico do Rio Grande do Sul, usado para se dirigir a alguém.", "decada": null, "ano_inicial": null, "ano_final": null, "regioes": ["Rio Grande do Sul"], "territorio": "Brasil", "faixas_etarias": ["Todas"], "contextos": ["Vocativo", "Cumprimento"], "intensidade": 3, "classificacao": "livre", "fonte": null, "url": null, "grau_confianca": 2, "origem_confirmada": false, "conteudo_original": false, "validacao_regional_necessaria": true, "risco_estereotipo": "baixo", "risco_juridico": "baixo", "utilidade": 5, "clareza": 5, "originalidade": 1, "potencial_compartilhamento": 4, "seguranca": 5, "nota_editorial": 3.75, "uso_tradutor": true, "uso_jogo": true, "uso_card": true, "status_editorial": "EXIGE FONTE", "observacao_editorial": "Significado aproveitável para pesquisa interna, mas período e circulação territorial precisam de fonte verificável antes da publicação.", "tags": ["regional", "sul", "tche", "vocativo"]}, {"id": "piada_01", "tipo": "piada", "categoria": "trabalho", "texto": "A reunião não foi improdutiva. Produziu outra reunião.", "significado": "Crítica ao excesso de reuniões improdutivas no trabalho.", "resposta_sugerida": null, "explicacao": "Humor sobre o ciclo vicioso de reuniões que geram mais reuniões.", "decada": "2020", "ano_inicial": null, "ano_final": null, "regioes": [], "territorio": "Brasil", "faixas_etarias": ["Adulto"], "contextos": ["Trabalho", "Reunião"], "intensidade": 2, "classificacao": "livre", "fonte": null, "url": null, "grau_confianca": 2, "origem_confirmada": false, "conteudo_original": false, "validacao_regional_necessaria": false, "risco_estereotipo": "baixo", "risco_juridico": "baixo", "utilidade": 5, "clareza": 5, "originalidade": 2, "potencial_compartilhamento": 5, "seguranca": 5, "nota_editorial": 4.1, "uso_tradutor": false, "uso_jogo": true, "uso_card": true, "status_editorial": "APROVADO COM CORREÇÃO", "observacao_editorial": "Originalidade ainda não verificada. Usar apenas em teste interno até concluir busca de similaridade.", "tags": ["piada", "trabalho", "reuniao"]}, {"id": "piada_02", "tipo": "piada", "categoria": "trabalho", "texto": "No home office, o maior perigo não é a preguiça. É o sofá.", "significado": "Crítica humorística à tentação do conforto durante o home office.", "resposta_sugerida": null, "explicacao": "Piada sobre a dificuldade de manter a produtividade em casa.", "decada": "2020", "ano_inicial": null, "ano_final": null, "regioes": [], "territorio": "Brasil", "faixas_etarias": ["Adulto"], "contextos": ["Home office", "Trabalho"], "intensidade": 2, "classificacao": "livre", "fonte": null, "url": null, "grau_confianca": 2, "origem_confirmada": false, "conteudo_original": false, "validacao_regional_necessaria": false, "risco_estereotipo": "baixo", "risco_juridico": "baixo", "utilidade": 5, "clareza": 5, "originalidade": 2, "potencial_compartilhamento": 5, "seguranca": 5, "nota_editorial": 4.1, "uso_tradutor": false, "uso_jogo": true, "uso_card": true, "status_editorial": "APROVADO COM CORREÇÃO", "observacao_editorial": "Originalidade ainda não verificada. Usar apenas em teste interno até concluir busca de similaridade.", "tags": ["piada", "home office", "sofa"]}, {"id": "piada_04", "tipo": "piada", "categoria": "familia", "texto": "No grupo da família, tia: 'Bom dia!' Todo mundo: 'Bom dia!' Isso é spam.", "significado": "Crítica ao excesso de mensagens em grupos de família no WhatsApp.", "resposta_sugerida": null, "explicacao": "Humor sobre a dinâmica de grupos de família onde todos respondem em cadeia.", "decada": "2020", "ano_inicial": null, "ano_final": null, "regioes": [], "territorio": "Brasil", "faixas_etarias": ["Adulto"], "contextos": ["Família", "WhatsApp"], "intensidade": 2, "classificacao": "livre", "fonte": null, "url": null, "grau_confianca": 2, "origem_confirmada": false, "conteudo_original": false, "validacao_regional_necessaria": false, "risco_estereotipo": "baixo", "risco_juridico": "baixo", "utilidade": 5, "clareza": 5, "originalidade": 2, "potencial_compartilhamento": 5, "seguranca": 5, "nota_editorial": 4.1, "uso_tradutor": false, "uso_jogo": true, "uso_card": true, "status_editorial": "APROVADO COM CORREÇÃO", "observacao_editorial": "Originalidade ainda não verificada. Usar apenas em teste interno até concluir busca de similaridade.", "tags": ["piada", "familia", "whatsapp", "grupo"]}, {"id": "piada_13", "tipo": "piada", "categoria": "geracoes", "texto": "Avô: 'No meu tempo não tinha isso.' Neto: 'E como vocês viviam?'", "significado": "Humor sobre a diferença geracional e a dependência da tecnologia.", "resposta_sugerida": null, "explicacao": "Diálogo que ilustra a percepção da geração mais jovem sobre a vida sem tecnologia.", "decada": "2020", "ano_inicial": null, "ano_final": null, "regioes": [], "territorio": "Brasil", "faixas_etarias": ["Todas"], "contextos": ["Gerações", "Tecnologia"], "intensidade": 2, "classificacao": "livre", "fonte": null, "url": null, "grau_confianca": 2, "origem_confirmada": false, "conteudo_original": false, "validacao_regional_necessaria": false, "risco_estereotipo": "baixo", "risco_juridico": "baixo", "utilidade": 5, "clareza": 5, "originalidade": 2, "potencial_compartilhamento": 5, "seguranca": 5, "nota_editorial": 4.1, "uso_tradutor": false, "uso_jogo": true, "uso_card": true, "status_editorial": "APROVADO COM CORREÇÃO", "observacao_editorial": "Originalidade ainda não verificada. Usar apenas em teste interno até concluir busca de similaridade.", "tags": ["piada", "geracoes", "avô", "tecnologia"]}, {"id": "cant_01", "tipo": "cantada", "categoria": "fofa", "texto": "Se você fosse um emoji, seria o de coração.", "significado": "Cantada fofa comparando a pessoa a um emoji de coração.", "resposta_sugerida": "Que fofo!", "explicacao": "Cantada leve usando a linguagem digital para elogiar.", "decada": "2020", "ano_inicial": null, "ano_final": null, "regioes": [], "territorio": "Brasil", "faixas_etarias": ["Jovem"], "contextos": ["Paquera", "Redes sociais"], "intensidade": 2, "classificacao": "livre", "fonte": null, "url": null, "grau_confianca": 2, "origem_confirmada": false, "conteudo_original": false, "validacao_regional_necessaria": false, "risco_estereotipo": "baixo", "risco_juridico": "baixo", "utilidade": 4, "clareza": 5, "originalidade": 2, "potencial_compartilhamento": 4, "seguranca": 5, "nota_editorial": 3.7, "uso_tradutor": false, "uso_jogo": true, "uso_card": true, "status_editorial": "APROVADO COM CORREÇÃO", "observacao_editorial": "Originalidade ainda não verificada. Usar apenas em teste interno até concluir busca de similaridade.", "tags": ["cantada", "fofa", "emoji"]}, {"id": "cant_07", "tipo": "cantada", "categoria": "inteligente", "texto": "A gravidade não me puxa, você que me atrai.", "significado": "Cantada inteligente usando conceito de física para elogiar.", "resposta_sugerida": "Que criativo!", "explicacao": "Cantada que brinca com a lei da gravidade para dizer que a pessoa é irresistível.", "decada": "2020", "ano_inicial": null, "ano_final": null, "regioes": [], "territorio": "Brasil", "faixas_etarias": ["Jovem", "Adulto"], "contextos": ["Paquera", "Conversa"], "intensidade": 3, "classificacao": "livre", "fonte": null, "url": null, "grau_confianca": 2, "origem_confirmada": false, "conteudo_original": false, "validacao_regional_necessaria": false, "risco_estereotipo": "baixo", "risco_juridico": "baixo", "utilidade": 4, "clareza": 5, "originalidade": 2, "potencial_compartilhamento": 4, "seguranca": 5, "nota_editorial": 3.7, "uso_tradutor": false, "uso_jogo": true, "uso_card": true, "status_editorial": "APROVADO COM CORREÇÃO", "observacao_editorial": "Originalidade ainda não verificada. Usar apenas em teste interno até concluir busca de similaridade.", "tags": ["cantada", "inteligente", "fisica", "gravidade"]}, {"id": "resp_01", "tipo": "resposta", "categoria": "clara", "texto": "Não, obrigado.", "significado": "Recusa educada e direta", "resposta_sugerida": null, "explicacao": "Resposta simples e eficaz para recusar algo sem ser rude.", "decada": null, "ano_inicial": null, "ano_final": null, "regioes": [], "territorio": "Brasil", "faixas_etarias": ["Todas"], "contextos": ["Recusa", "Educação"], "intensidade": 1, "classificacao": "livre", "fonte": null, "url": null, "grau_confianca": 3, "origem_confirmada": false, "conteudo_original": false, "validacao_regional_necessaria": false, "risco_estereotipo": "baixo", "risco_juridico": "baixo", "utilidade": 5, "clareza": 5, "originalidade": 1, "potencial_compartilhamento": 3, "seguranca": 5, "nota_editorial": 3.7, "uso_tradutor": true, "uso_jogo": false, "uso_card": false, "status_editorial": "APROVADO COM CORREÇÃO", "observacao_editorial": "Texto funcional de linguagem comum; não deve ser apresentado como criação exclusiva.", "tags": ["resposta", "recusa", "educado"]}, {"id": "resp_06", "tipo": "resposta", "categoria": "firme", "texto": "Não, ponto final.", "significado": "Negação firme e definitiva", "resposta_sugerida": null, "explicacao": "Resposta que encerra a discussão, deixando claro que não há espaço para negociação.", "decada": null, "ano_inicial": null, "ano_final": null, "regioes": [], "territorio": "Brasil", "faixas_etarias": ["Adulto"], "contextos": ["Limite", "Negação"], "intensidade": 4, "classificacao": "livre", "fonte": null, "url": null, "grau_confianca": 3, "origem_confirmada": false, "conteudo_original": false, "validacao_regional_necessaria": false, "risco_estereotipo": "baixo", "risco_juridico": "baixo", "utilidade": 5, "clareza": 5, "originalidade": 1, "potencial_compartilhamento": 3, "seguranca": 5, "nota_editorial": 3.7, "uso_tradutor": true, "uso_jogo": false, "uso_card": false, "status_editorial": "APROVADO COM CORREÇÃO", "observacao_editorial": "Texto funcional de linguagem comum; não deve ser apresentado como criação exclusiva.", "tags": ["resposta", "firme", "limite"]}];
 
+    const termos = dados.filter(item => item.tipo === 'giria' || item.tipo === 'regional');
     const busca = document.getElementById('busca');
     const resultado = document.getElementById('resultado');
     const vazio = document.getElementById('vazio');
     let atual = null;
 
-    function normalizar(t){return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim()}
+    function normalizar(t){
+      return String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
+    }
+
+    function rotuloStatus(status){
+      if(status === 'EXIGE FONTE') return 'EM VALIDAÇÃO';
+      if(status === 'APROVADO COM CORREÇÃO') return 'REVISADO';
+      return status || 'INTERNO';
+    }
+
     function mostrar(item){
-      atual=item; vazio.classList.remove('show'); resultado.classList.add('show');
-      document.getElementById('geracao').textContent='QUEM USA: '+item.geracao;
-      document.getElementById('termo').textContent='“'+item.termo+'”';
-      document.getElementById('significado').textContent=item.significado;
-      document.getElementById('exemplo').textContent=item.exemplo;
+      atual = item;
+      vazio.classList.remove('show');
+      resultado.classList.add('show');
+
+      const status = document.getElementById('status');
+      document.getElementById('tipo').textContent = item.tipo === 'regional' ? 'REGIONAL' : 'GÍRIA';
+      status.textContent = rotuloStatus(item.status_editorial);
+      status.className = 'badge ' + (item.status_editorial === 'EXIGE FONTE' ? 'validation' : 'corrected');
+
+      document.getElementById('termo').textContent = '“' + item.texto + '”';
+      document.getElementById('significado').textContent = item.significado;
+
+      const partes = [];
+      if(item.decada) partes.push('Década declarada: ' + item.decada);
+      if(item.regioes && item.regioes.length) partes.push('Região: ' + item.regioes.join(', '));
+      partes.push('Uso: ' + (item.contextos || []).join(', '));
+      document.getElementById('meta').textContent = partes.join(' • ');
+
       resultado.scrollIntoView({behavior:'smooth',block:'nearest'});
     }
+
     function traduzir(){
-      const q=normalizar(busca.value);
-      if(!q){aviso('Digite uma expressão primeiro.');return}
-      const item=girias.find(g=>normalizar(g.termo)===q) || girias.find(g=>normalizar(g.termo).includes(q)||q.includes(normalizar(g.termo)));
-      if(item) mostrar(item);
-      else {
-        atual=null; resultado.classList.remove('show'); vazio.classList.add('show');
-        vazio.textContent='Ainda não encontrei “'+busca.value.trim()+'”. Esta versão inicial reconhece 20 expressões. Tente uma das sugestões acima.';
+      const q = normalizar(busca.value);
+      if(!q){ aviso('Digite uma expressão primeiro.'); return; }
+
+      const item = termos.find(g => normalizar(g.texto) === q)
+        || termos.find(g => normalizar(g.texto).includes(q) || q.includes(normalizar(g.texto)));
+
+      if(item){
+        mostrar(item);
+      } else {
+        atual = null;
+        resultado.classList.remove('show');
+        vazio.classList.add('show');
+        vazio.textContent = 'Ainda não encontrei “' + busca.value.trim() + '”. Este banco piloto contém 16 expressões.';
       }
     }
-    function aviso(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)}
-    function textoAtual(){return atual ? 'AH TÁ! — '+atual.termo+'\n\n'+atual.significado+'\n\n'+atual.exemplo : ''}
 
-    const chips=document.getElementById('chips');
-    ['Cringe','Macetou','Flopou','Ranço','Chuchu beleza','Dar ghost'].forEach(nome=>{
-      const b=document.createElement('button');b.className='chip';b.textContent=nome;
-      b.onclick=()=>{busca.value=nome;traduzir()};chips.appendChild(b)
+    function aviso(msg){
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 1800);
+    }
+
+    function textoAtual(){
+      if(!atual) return '';
+      return 'AH TÁ! — ' + atual.texto + '\n\n' + atual.significado + '\n\n' + location.href;
+    }
+
+    const chips = document.getElementById('chips');
+    ['Broto','Cafona','Papo furado','Crush','Uai','Oxente'].forEach(nome => {
+      const b = document.createElement('button');
+      b.className = 'chip';
+      b.textContent = nome;
+      b.onclick = () => { busca.value = nome; traduzir(); };
+      chips.appendChild(b);
     });
-    document.getElementById('traduzir').onclick=traduzir;
-    busca.addEventListener('keydown',e=>{if(e.key==='Enter')traduzir()});
-    document.getElementById('aleatoria').onclick=()=>{const item=girias[Math.floor(Math.random()*girias.length)];busca.value=item.termo;mostrar(item)};
-    document.getElementById('copiar').onclick=async()=>{if(!atual)return;try{await navigator.clipboard.writeText(textoAtual());aviso('Copiado para a área de transferência.')}catch{aviso('Seu navegador não permitiu copiar automaticamente.')}};
-    document.getElementById('compartilhar').onclick=async()=>{
-      if(!atual)return;const data={title:'Ah Tá! — Tradutor de Gerações',text:textoAtual(),url:location.href};
-      if(navigator.share){try{await navigator.share(data)}catch(e){if(e.name!=='AbortError')aviso('Não foi possível compartilhar.')}}
-      else {try{await navigator.clipboard.writeText(textoAtual()+'\n'+location.href);aviso('Texto e link copiados.')}catch{aviso('Compartilhamento indisponível neste navegador.')}}
+
+    document.getElementById('traduzir').onclick = traduzir;
+    busca.addEventListener('keydown', e => { if(e.key === 'Enter') traduzir(); });
+    document.getElementById('aleatoria').onclick = () => {
+      const item = termos[Math.floor(Math.random() * termos.length)];
+      busca.value = item.texto;
+      mostrar(item);
     };
+
+    document.getElementById('copiar').onclick = async () => {
+      if(!atual) return;
+      try{
+        await navigator.clipboard.writeText(textoAtual());
+        aviso('Copiado.');
+      }catch{
+        aviso('Seu navegador não permitiu copiar automaticamente.');
+      }
+    };
+
+    document.getElementById('compartilhar').onclick = async () => {
+      if(!atual) return;
+      const payload = {title:'Ah Tá! — Tradutor de Gerações', text:textoAtual(), url:location.href};
+      if(navigator.share){
+        try{ await navigator.share(payload); }
+        catch(e){ if(e.name !== 'AbortError') aviso('Não foi possível compartilhar.'); }
+      }else{
+        try{
+          await navigator.clipboard.writeText(textoAtual());
+          aviso('Texto e link copiados.');
+        }catch{
+          aviso('Compartilhamento indisponível neste navegador.');
+        }
+      }
+    };
+
+    function criarCard(item){
+      const card = document.createElement('article');
+      card.className = 'item';
+
+      const mini = document.createElement('div');
+      mini.className = 'mini';
+      mini.textContent = item.categoria.replaceAll('_',' ') + ' • ' + rotuloStatus(item.status_editorial);
+
+      const titulo = document.createElement('h3');
+      titulo.textContent = item.texto;
+
+      const descricao = document.createElement('p');
+      descricao.textContent = item.significado || item.explicacao;
+
+      const botao = document.createElement('button');
+      botao.className = 'copy-item';
+      botao.textContent = 'COPIAR';
+      botao.onclick = async () => {
+        try{
+          await navigator.clipboard.writeText(item.texto);
+          aviso('Copiado.');
+        }catch{
+          aviso('Não foi possível copiar.');
+        }
+      };
+
+      card.append(mini, titulo, descricao, botao);
+      return card;
+    }
+
+    ['piada','cantada','resposta'].forEach(tipo => {
+      const alvo = document.getElementById('lista-' + tipo);
+      dados.filter(item => item.tipo === tipo).forEach(item => alvo.appendChild(criarCard(item)));
+    });
+
+    document.querySelectorAll('.nav button').forEach(botao => {
+      botao.addEventListener('click', () => {
+        document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.library').forEach(s => s.classList.remove('show'));
+
+        botao.classList.add('active');
+        document.getElementById(botao.dataset.view).classList.add('show');
+      });
+    });
   </script>
 </body>
 </html>
