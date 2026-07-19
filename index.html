@@ -1,18 +1,161 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#fff200" />
-    <meta name="description" content="Ah Tá! — Tradutor de Gerações" />
-    <title>Ah Tá! — Tradutor de Gerações</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Caveat:wght@700&family=Inter:wght@400;700;900&display=swap" rel="stylesheet" />
-    <script type="module" crossorigin src="./assets/index-5-_dmVX1.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-SImQteU7.css">
-  </head>
-  <body>
-    <div id="root"></div>
-  </body>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fff200" />
+  <meta name="description" content="Ah Tá! — Tradutor de Gerações" />
+  <title>Ah Tá! — Tradutor de Gerações</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Caveat:wght@700&family=Inter:wght@400;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root{--ink:#111;--yellow:#fff200;--pink:#ff3366;--paper:#f0ede4;--white:#fff;--blue:#2d5bff}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,Arial,sans-serif;background-image:radial-gradient(rgba(0,0,0,.05) 1px,transparent 1px);background-size:7px 7px}
+    button,input{font:inherit}
+    .wrap{max-width:620px;margin:0 auto;padding:18px 16px 64px}
+    header{text-align:center;padding:24px 0 28px}
+    .logo{font-family:Bungee,Impact,sans-serif;display:inline-block;background:var(--yellow);border:4px solid var(--ink);box-shadow:7px 7px 0 var(--ink);padding:8px 22px;font-size:clamp(2.8rem,13vw,5.2rem);line-height:1;transform:rotate(-2deg)}
+    .tagline{font-family:Caveat,cursive;font-size:clamp(1.5rem,6vw,2.3rem);margin:18px 0 0}
+    .subtitle{font-weight:900;font-size:.78rem;letter-spacing:2px;margin-top:5px}
+    .card{background:#fff;border:4px solid var(--ink);box-shadow:9px 9px 0 var(--ink);padding:20px;margin-bottom:24px}
+    .label{font-family:Bungee,Impact,sans-serif;font-size:1rem;margin:0 0 10px;display:block}
+    .search{display:grid;grid-template-columns:1fr auto;gap:10px}
+    input{min-width:0;padding:14px;border:3px solid var(--ink);font-size:1rem;font-weight:800;background:#fffdf4;outline:none}
+    input:focus{box-shadow:0 0 0 4px var(--yellow)}
+    .primary{border:3px solid var(--ink);background:var(--pink);color:#fff;font-family:Bungee,Impact,sans-serif;font-weight:900;padding:12px 16px;box-shadow:4px 4px 0 var(--ink);cursor:pointer}
+    .primary:active,.chip:active,.black:active{transform:translate(3px,3px);box-shadow:none}
+    .hint{font-size:.87rem;margin:10px 0 0;color:#444}
+    .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+    .chip{border:2px solid var(--ink);background:var(--yellow);font-weight:900;padding:8px 10px;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+    .result{display:none;margin-top:26px;border-top:3px dashed var(--ink);padding-top:20px}
+    .result.show{display:block;animation:pop .2s ease-out}
+    @keyframes pop{from{transform:scale(.97);opacity:.2}to{transform:scale(1);opacity:1}}
+    .badge{display:inline-block;background:var(--ink);color:#fff;padding:5px 8px;font-size:.76rem;font-weight:900;text-transform:uppercase;letter-spacing:.8px}
+    .term{font-family:Bungee,Impact,sans-serif;font-size:clamp(1.8rem,8vw,3rem);margin:14px 0 7px;line-height:1.05}
+    .meaning{font-size:1.14rem;line-height:1.5;margin:0 0 18px}
+    .example{background:var(--yellow);border:3px solid var(--ink);padding:12px;font-weight:800;margin:0 0 16px}
+    .actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+    .black{background:var(--ink);color:#fff;border:3px solid var(--ink);padding:11px;font-weight:900;cursor:pointer;box-shadow:3px 3px 0 var(--pink)}
+    .empty{display:none;background:#fff1f4;border:3px solid var(--ink);padding:14px;margin-top:18px;font-weight:800}
+    .empty.show{display:block}
+    .random{width:100%;margin-top:14px;background:var(--blue)}
+    .poster{background:var(--yellow);border:4px solid var(--ink);box-shadow:8px 8px 0 var(--ink);padding:18px;transform:rotate(.6deg)}
+    .poster h2{font-family:Bungee,Impact,sans-serif;font-size:1.45rem;line-height:1.15;margin:0 0 8px}
+    .poster p{margin:0;font-weight:700;line-height:1.45}
+    .small{font-size:.8rem;opacity:.75;text-align:center;margin-top:34px}
+    .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;border:3px solid var(--yellow);padding:11px 16px;font-weight:900;opacity:0;pointer-events:none;transition:.2s;z-index:99;white-space:nowrap}
+    .toast.show{opacity:1}
+    @media(max-width:420px){.search{grid-template-columns:1fr}.primary{width:100%}.actions{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="logo">AH TÁ!</div>
+      <p class="tagline">A mesma ideia, na linguagem de quem vai ouvir.</p>
+      <div class="subtitle">TRADUTOR DE GERAÇÕES</div>
+    </header>
+
+    <section class="card">
+      <label class="label" for="busca">O QUE FALARAM PARA VOCÊ?</label>
+      <div class="search">
+        <input id="busca" type="text" autocomplete="off" placeholder="Ex.: cringe, macetou, flopou..." />
+        <button id="traduzir" class="primary">TRADUZ</button>
+      </div>
+      <p class="hint">Teste uma expressão ou escolha uma sugestão:</p>
+      <div class="chips" id="chips"></div>
+      <button id="aleatoria" class="primary random">ME SURPREENDE</button>
+
+      <div id="resultado" class="result" aria-live="polite">
+        <span id="geracao" class="badge"></span>
+        <h1 id="termo" class="term"></h1>
+        <p id="significado" class="meaning"></p>
+        <p id="exemplo" class="example"></p>
+        <div class="actions">
+          <button id="copiar" class="black">COPIAR</button>
+          <button id="compartilhar" class="black">COMPARTILHAR</button>
+        </div>
+      </div>
+      <div id="vazio" class="empty" aria-live="polite"></div>
+    </section>
+
+    <section class="poster">
+      <h2>TODO MUNDO FALA PORTUGUÊS.</h2>
+      <p>Nem todo mundo fala o mesmo português. Esta é uma primeira versão para testar a ideia, o visual e as expressões.</p>
+    </section>
+
+    <p class="small">VERSÃO DE TESTE • FUNCIONA SEM LOGIN E SEM API PAGA</p>
+  </main>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <script>
+    const girias = [
+      {termo:'Macetou', significado:'Arrasou, mandou muito bem ou teve desempenho excelente.', geracao:'Gen Z / Alfa', exemplo:'“Ela macetou naquela apresentação.”'},
+      {termo:'Cringe', significado:'Algo considerado constrangedor, cafona ou fora de sintonia.', geracao:'Gen Z', exemplo:'“Meu pai tentando usar essa gíria ficou meio cringe.”'},
+      {termo:'Paia', significado:'Algo ruim, sem graça, decepcionante ou pouco interessante.', geracao:'Uso atual / regional', exemplo:'“O rolê foi paia e acabou cedo.”'},
+      {termo:'É sobre isso', significado:'Expressão de concordância, conclusão ou conformismo, muitas vezes usada com ironia.', geracao:'Millennial / Gen Z', exemplo:'“Não deu certo, mas aprendemos. É sobre isso.”'},
+      {termo:'Chuchu beleza', significado:'Tudo certo, ótimo ou sem problemas.', geracao:'Mais comum entre adultos mais velhos', exemplo:'“Fechamos para amanhã? Chuchu beleza.”'},
+      {termo:'Flopou', significado:'Deu errado, teve pouca adesão ou recebeu pouca atenção.', geracao:'Gen Z / internet', exemplo:'“A festa flopou porque quase ninguém foi.”'},
+      {termo:'Ranço', significado:'Antipatia ou irritação acumulada em relação a alguém ou alguma situação.', geracao:'Millennial / Gen Z', exemplo:'“Peguei ranço daquela reunião que podia ser e-mail.”'},
+      {termo:'Tankei', significado:'Aguentei, suportei ou consegui lidar com a situação.', geracao:'Gen Z / cultura gamer', exemplo:'“Não tankei o áudio de oito minutos.”'},
+      {termo:'Não tankei', significado:'Não consegui aguentar; achei absurdo, difícil ou engraçado demais.', geracao:'Gen Z / cultura gamer', exemplo:'“Não tankei a desculpa dele.”'},
+      {termo:'Biscoitar', significado:'Buscar atenção, elogios ou validação, especialmente nas redes sociais.', geracao:'Gen Z / internet', exemplo:'“Postou só para biscoitar.”'},
+      {termo:'Dar ghost', significado:'Sumir de uma conversa ou relação sem explicar.', geracao:'Millennial / Gen Z', exemplo:'“Conversou por uma semana e depois deu ghost.”'},
+      {termo:'Hitar', significado:'Ficar popular ou alcançar grande repercussão.', geracao:'Gen Z / internet', exemplo:'“O vídeo hitou durante a madrugada.”'},
+      {termo:'Brabo', significado:'Muito bom, impressionante ou habilidoso.', geracao:'Uso atual / urbano', exemplo:'“Esse jogador é brabo demais.”'},
+      {termo:'Massa', significado:'Muito bom, legal ou interessante.', geracao:'Gerações anteriores / regional', exemplo:'“A viagem foi massa.”'},
+      {termo:'Irado', significado:'Excelente, muito legal ou impressionante.', geracao:'Anos 1980–2000', exemplo:'“Esse videogame é irado.”'},
+      {termo:'Top', significado:'Muito bom, excelente ou de alta qualidade.', geracao:'Anos 2000 em diante', exemplo:'“O evento ficou top.”'},
+      {termo:'Dar vácuo', significado:'Não responder alguém ou demorar muito para responder.', geracao:'Millennial / Gen Z', exemplo:'“Mandei mensagem e ele me deu vácuo.”'},
+      {termo:'Shippar', significado:'Torcer para que duas pessoas formem um casal.', geracao:'Fandom / Gen Z', exemplo:'“Todo mundo shippa os dois.”'},
+      {termo:'Plot twist', significado:'Uma mudança inesperada no rumo de uma história ou situação.', geracao:'Internet / streaming', exemplo:'“O plot twist foi ela virar chefe dele.”'},
+      {termo:'Deu ruim', significado:'Algo saiu errado ou teve resultado negativo.', geracao:'Uso amplo contemporâneo', exemplo:'“Esquecemos o prazo e deu ruim.”'}
+    ];
+
+    const busca = document.getElementById('busca');
+    const resultado = document.getElementById('resultado');
+    const vazio = document.getElementById('vazio');
+    let atual = null;
+
+    function normalizar(t){return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim()}
+    function mostrar(item){
+      atual=item; vazio.classList.remove('show'); resultado.classList.add('show');
+      document.getElementById('geracao').textContent='QUEM USA: '+item.geracao;
+      document.getElementById('termo').textContent='“'+item.termo+'”';
+      document.getElementById('significado').textContent=item.significado;
+      document.getElementById('exemplo').textContent=item.exemplo;
+      resultado.scrollIntoView({behavior:'smooth',block:'nearest'});
+    }
+    function traduzir(){
+      const q=normalizar(busca.value);
+      if(!q){aviso('Digite uma expressão primeiro.');return}
+      const item=girias.find(g=>normalizar(g.termo)===q) || girias.find(g=>normalizar(g.termo).includes(q)||q.includes(normalizar(g.termo)));
+      if(item) mostrar(item);
+      else {
+        atual=null; resultado.classList.remove('show'); vazio.classList.add('show');
+        vazio.textContent='Ainda não encontrei “'+busca.value.trim()+'”. Esta versão inicial reconhece 20 expressões. Tente uma das sugestões acima.';
+      }
+    }
+    function aviso(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)}
+    function textoAtual(){return atual ? 'AH TÁ! — '+atual.termo+'\n\n'+atual.significado+'\n\n'+atual.exemplo : ''}
+
+    const chips=document.getElementById('chips');
+    ['Cringe','Macetou','Flopou','Ranço','Chuchu beleza','Dar ghost'].forEach(nome=>{
+      const b=document.createElement('button');b.className='chip';b.textContent=nome;
+      b.onclick=()=>{busca.value=nome;traduzir()};chips.appendChild(b)
+    });
+    document.getElementById('traduzir').onclick=traduzir;
+    busca.addEventListener('keydown',e=>{if(e.key==='Enter')traduzir()});
+    document.getElementById('aleatoria').onclick=()=>{const item=girias[Math.floor(Math.random()*girias.length)];busca.value=item.termo;mostrar(item)};
+    document.getElementById('copiar').onclick=async()=>{if(!atual)return;try{await navigator.clipboard.writeText(textoAtual());aviso('Copiado para a área de transferência.')}catch{aviso('Seu navegador não permitiu copiar automaticamente.')}};
+    document.getElementById('compartilhar').onclick=async()=>{
+      if(!atual)return;const data={title:'Ah Tá! — Tradutor de Gerações',text:textoAtual(),url:location.href};
+      if(navigator.share){try{await navigator.share(data)}catch(e){if(e.name!=='AbortError')aviso('Não foi possível compartilhar.')}}
+      else {try{await navigator.clipboard.writeText(textoAtual()+'\n'+location.href);aviso('Texto e link copiados.')}catch{aviso('Compartilhamento indisponível neste navegador.')}}
+    };
+  </script>
+</body>
 </html>
